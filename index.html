@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SnapGrid — Masonry Image Gallery</title>
+    <meta name="description" content="A beautiful masonry-layout image gallery with lightbox, categories, search, and infinite scroll.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="logo">
+            <span class="logo-icon">📸</span>
+            <span class="logo-text">Snap<span class="accent">Grid</span></span>
+        </div>
+        <div class="search-bar">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="search-input" placeholder="Search photos..." oninput="filterPhotos()">
+        </div>
+        <div class="header-actions">
+            <select id="layout-toggle" class="select" onchange="changeLayout()">
+                <option value="masonry">Masonry</option>
+                <option value="grid">Grid</option>
+                <option value="list">List</option>
+            </select>
+        </div>
+    </header>
+
+    <!-- Categories -->
+    <div class="categories" id="categories">
+        <button class="cat-btn active" data-cat="all" onclick="filterCategory('all')">All</button>
+        <button class="cat-btn" data-cat="nature" onclick="filterCategory('nature')">🌿 Nature</button>
+        <button class="cat-btn" data-cat="architecture" onclick="filterCategory('architecture')">🏛️ Architecture</button>
+        <button class="cat-btn" data-cat="portrait" onclick="filterCategory('portrait')">👤 Portrait</button>
+        <button class="cat-btn" data-cat="abstract" onclick="filterCategory('abstract')">🎨 Abstract</button>
+        <button class="cat-btn" data-cat="technology" onclick="filterCategory('technology')">💻 Technology</button>
+        <button class="cat-btn" data-cat="travel" onclick="filterCategory('travel')">✈️ Travel</button>
+    </div>
+
+    <!-- Gallery -->
+    <main class="gallery masonry" id="gallery"></main>
+
+    <!-- Photo count -->
+    <div class="photo-count" id="photo-count"></div>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+        <button class="lb-close" onclick="closeLightbox()">&times;</button>
+        <button class="lb-nav lb-prev" onclick="navigateLightbox(-1)">‹</button>
+        <div class="lb-content">
+            <img id="lb-image" src="" alt="">
+            <div class="lb-info">
+                <h2 id="lb-title"></h2>
+                <p id="lb-desc"></p>
+                <div class="lb-meta">
+                    <span id="lb-category"></span>
+                    <span id="lb-size"></span>
+                </div>
+            </div>
+        </div>
+        <button class="lb-nav lb-next" onclick="navigateLightbox(1)">›</button>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
